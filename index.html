@@ -4,110 +4,135 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Juan Diego Salazar · Full-stack developer</title>
-<meta name="claude:search" content="A personal portfolio website for a full-stack and backend developer, laid out like a transit route map. The hero is a live shortest-path demo on a street grid that visitors can click to pick a destination. Projects, experience, tech stack and contact details sit as stations along coloured lines.">
+<meta name="claude:search" content="A personal portfolio website for a full-stack and backend developer, laid out like a transit route map. The hero is a live shortest-path demo on a city street map with ring roads that visitors can click to pick a destination. Projects, experience, tech stack and contact details sit as stations along coloured lines.">
 <meta name="description" content="Full-stack and backend developer in Santa Cruz, Bolivia (UTC-4), open to remote roles. NestJS, ASP.NET Core, React, React Native, PostgreSQL.">
 <meta property="og:title" content="Juan Diego Salazar · Full-stack developer">
 <meta property="og:description" content="Full-stack and backend developer open to remote roles. NestJS, ASP.NET Core, React, React Native, PostgreSQL.">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff' stroke='%23e6261f' stroke-width='7'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: plain, confident, written for a recruiter skimming in one minute.
    IDEA: a transit route map. Juan Diego built a routing engine, so the site is a map of his work.
-   PICTURE: a live Dijkstra search on a street grid; visitors pick a destination and watch the route.
-   COLOUR and TYPE: white ground, four line colours (red route, blue projects, green experience, amber stack); Figtree.
+   PICTURE: a live Dijkstra search on a street map of local blocks plus ring roads and avenues,
+   like Santa Cruz's "anillos". Visitors pick a destination and watch the search flood out.
+   COLOUR and TYPE: white ground, four line colours (red route, blue projects, green experience,
+   amber stack). Figtree for text, IBM Plex Mono only for dates and measured numbers.
    LAYOUT: map band with a station sign, then one thick line down the page whose colour changes per section. */
-:root{color-scheme:light;--gx:28px;--pad:76px;
-  --bg:#ffffff;--ink:#121417;--muted:#555c66;--rule:#e2e6eb;--panel:#f3f5f8;--street:#d5dbe2;
-  --red:#e6261f;--blue:#0a5cff;--amber:#f0a800;--green:#00a05a}
+:root{color-scheme:light;--gx:28px;--pad:76px;--edge:max(4vw,16px);
+  --bg:#ffffff;--ink:#121417;--muted:#555c66;--rule:#e2e6eb;--line:#c9d0d8;--panel:#f4f6f8;
+  --street:#dfe4ea;--artery:#c3cbd5;
+  --red:#e6261f;--blue:#0a5cff;--amber:#e09e00;--green:#00995a;
+  --shadow:0 1px 2px rgb(16 24 40/.06),0 16px 40px -16px rgb(16 24 40/.22)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
-  --bg:#0e1116;--ink:#eef1f5;--muted:#9ba4af;--rule:#252c36;--panel:#151a21;--street:#2b333e;
-  --red:#ff4f47;--blue:#5b93ff;--amber:#ffc233;--green:#25c27c}}
+  --bg:#0e1116;--ink:#eef1f5;--muted:#9ba4af;--rule:#232a33;--line:#333c48;--panel:#151a21;
+  --street:#1f262f;--artery:#343d49;
+  --red:#ff4f47;--blue:#5b93ff;--amber:#ffc233;--green:#25c27c;
+  --shadow:0 1px 2px rgb(0 0 0/.4),0 18px 44px -18px rgb(0 0 0/.7)}}
 :root[data-theme=dark]{color-scheme:dark;
-  --bg:#0e1116;--ink:#eef1f5;--muted:#9ba4af;--rule:#252c36;--panel:#151a21;--street:#2b333e;
-  --red:#ff4f47;--blue:#5b93ff;--amber:#ffc233;--green:#25c27c}
+  --bg:#0e1116;--ink:#eef1f5;--muted:#9ba4af;--rule:#232a33;--line:#333c48;--panel:#151a21;
+  --street:#1f262f;--artery:#343d49;
+  --red:#ff4f47;--blue:#5b93ff;--amber:#ffc233;--green:#25c27c;
+  --shadow:0 1px 2px rgb(0 0 0/.4),0 18px 44px -18px rgb(0 0 0/.7)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
-h1,h2,h3{font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--edge)}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
 p{margin:0 0 12px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:-.01em}
+.skip{position:absolute;left:var(--edge);top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 
 /* header */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.mark{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
-.mark i{width:16px;height:16px;border-radius:50%;border:4px solid var(--red);background:var(--bg)}
-.top nav{display:flex;gap:18px;font-weight:500;font-size:15px;flex-wrap:wrap}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.mark{font-weight:800;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;white-space:nowrap}
+.mark i{width:16px;height:16px;border-radius:50%;border:4px solid var(--red);background:var(--bg);flex:none}
+.top nav{display:flex;gap:22px;font-weight:500;font-size:15px}
 .top nav a{text-decoration:none;color:var(--muted);padding:10px 0}
 .top nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-family:inherit;transition:background-color .15s,color .15s}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn:hover{background:var(--ink);color:var(--bg)}
+.btn.solid:hover{background:color-mix(in srgb,var(--ink) 82%,var(--bg))}
 .btn.sm{min-height:40px;padding:0 16px;font-size:15px}
 
 /* hero */
-.hero{position:relative;border-bottom:1px solid var(--rule)}
-.map{position:relative;height:min(80vh,660px);min-height:560px}
+.hero{border-bottom:1px solid var(--rule)}
+.map{position:relative;height:min(80vh,660px);min-height:560px;background:var(--bg)}
 .map canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:manipulation}
-.sign{position:absolute;left:max(4vw,16px);top:50%;transform:translateY(-50%);width:min(460px,44%);background:var(--bg);border:2px solid var(--ink);border-radius:18px;padding:30px 30px 28px;box-shadow:8px 8px 0 var(--red)}
-.status{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);margin-bottom:18px}
-.status b{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 25%,transparent)}
-.sign h1{font-size:clamp(40px,4.6vw,58px);letter-spacing:-.02em}
-.role{font-size:22px;font-weight:600;margin:10px 0 16px}
-.sign p.lead{color:var(--muted)}
-.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;padding:16px 0;font-size:15px;color:var(--muted)}
-.legend p{margin:0;flex:1 1 420px}
+.sign{position:absolute;z-index:1;left:calc((100% - min(100%,1180px))/2 + var(--edge));top:50%;transform:translateY(-50%);width:min(450px,42%);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:30px 30px 28px;box-shadow:var(--shadow)}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted);margin-bottom:20px}
+.status b{width:9px;height:9px;border-radius:50%;background:var(--green);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)}
+.sign h1{font-size:clamp(38px,4.2vw,54px);letter-spacing:-.025em}
+.role{font-size:21px;font-weight:600;margin:10px 0 16px}
+.lead{color:var(--muted)}
+.ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:16px;padding-bottom:16px;font-size:15px;color:var(--muted)}
+.legend p{margin:0;flex:1 1 420px;max-width:72ch}
 .legend strong{color:var(--ink);font-weight:600}
-#stat{font-variant-numeric:tabular-nums}
+#stat{font-variant-numeric:tabular-nums;color:var(--ink)}
+#stat:empty{display:none}
 
 /* route line */
-.route{position:relative;padding:clamp(48px,6vw,88px) 0 clamp(40px,5vw,72px) var(--pad);--c:var(--blue)}
+.route{position:relative;padding:clamp(56px,7vw,96px) 0 clamp(40px,5vw,72px) var(--pad);--c:var(--blue)}
 .route::before{content:"";position:absolute;left:var(--gx);top:0;bottom:0;width:10px;margin-left:-5px;background:var(--c)}
 .stop{position:relative}
-.proj.stop::before{top:36px}
 .stop::before{content:"";position:absolute;left:calc(var(--gx) - var(--pad) - 11px);top:6px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--c);box-sizing:border-box}
-.station::before{width:34px;height:34px;left:calc(var(--gx) - var(--pad) - 17px);top:0;border:6px solid var(--ink)}
-.station{margin-bottom:34px}
-.station h2{font-size:clamp(32px,4vw,48px);letter-spacing:-.015em}
-.station p{color:var(--muted);max-width:62ch;margin-top:10px}
+.station::before{width:34px;height:34px;left:calc(var(--gx) - var(--pad) - 17px);top:2px;border:6px solid var(--ink)}
+.station{margin-bottom:36px}
+.station h2{font-size:clamp(32px,3.8vw,46px);letter-spacing:-.02em}
+.station p{color:var(--muted);max-width:60ch;margin-top:12px}
 #work{--c:var(--blue)}#experience{--c:var(--green)}#stack{--c:var(--amber)}#contact{--c:var(--red)}
 
 /* projects */
-.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 48px;padding:28px 0 34px;border-top:1px solid var(--rule)}
-.proj h3{font-size:30px;letter-spacing:-.01em}
-.kind{color:var(--muted);font-size:16px;margin:8px 0 14px}
-.proj ul{margin:0 0 14px;padding-left:20px}
-.proj li{margin-bottom:6px}
+.proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:12px 56px;padding:32px 0 36px;border-top:1px solid var(--rule)}
+.proj.stop::before{top:40px}
+.proj h3{font-size:30px;letter-spacing:-.015em}
+.kind{color:var(--muted);font-size:16px;margin:8px 0 16px}
+.fact{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted);max-width:34ch}
+.fact b{display:block;color:var(--ink);font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.proj ul{margin:0 0 16px;padding-left:20px}
+.proj li{margin-bottom:8px}
+.proj li::marker{color:var(--c)}
 .tech{font-size:15px;color:var(--muted);margin-bottom:14px}
 .tech b{color:var(--ink);font-weight:600}
 .go{font-weight:600;text-decoration:none;border-bottom:2px solid var(--c);padding-bottom:2px}
 .go:hover{color:var(--c)}
-.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink);margin-top:10px}
-.more h3{font-size:20px;margin:20px 0 6px}
-.more article{padding-bottom:20px;border-bottom:1px solid var(--rule)}
-.more p{color:var(--muted);font-size:16px;margin-bottom:8px}
+.private{font-size:15px;color:var(--muted);margin:0}
+.more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;border-top:2px solid var(--ink);margin-top:8px}
+.more article{padding:22px 0 24px;border-bottom:1px solid var(--rule)}
+.more h3{font-size:21px;margin-bottom:6px}
+.more p{color:var(--muted);font-size:16px;margin-bottom:10px}
+.allrepos{margin-top:26px}
 
 /* experience */
-.job{padding:0 0 30px;margin-bottom:6px}
-.when{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.job h3{font-size:24px;margin:2px 0 8px}
-.job ul{margin:0;padding-left:20px;max-width:70ch}
-.job li{margin-bottom:5px}
+.job{padding:0 0 32px}
+.when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.job h3{font-size:23px;margin:4px 0 8px}
+.job ul{margin:0;padding-left:20px;max-width:68ch}
+.job li{margin-bottom:6px}
 
 /* stack */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 40px}
-.grid h3{font-size:18px;padding-bottom:8px;border-bottom:3px solid var(--c);margin-bottom:10px}
-.grid p{color:var(--muted);font-size:16px}
+.core{list-style:none;margin:0 0 44px;padding:30px 0 0;display:flex;justify-content:space-between;position:relative}
+.core::before{content:"";position:absolute;left:11px;right:11px;top:9px;height:4px;background:var(--c);border-radius:2px}
+.core li{position:relative;padding-top:20px;font-weight:600;font-size:17px;text-align:center;flex:1 1 0;white-space:nowrap}
+.core li::before{content:"";position:absolute;top:-30px;left:50%;margin-left:-11px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--c);box-sizing:border-box}
+.core li:first-child{text-align:left}.core li:first-child::before{left:0;margin-left:0}
+.core li:last-child{text-align:right}.core li:last-child::before{left:auto;right:0;margin-left:0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;border-top:1px solid var(--rule);padding-top:28px}
+.grid h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.grid p{color:var(--muted);font-size:15px;margin:0}
 
 /* contact */
-.mail{display:inline-block;font-size:clamp(24px,4.4vw,48px);font-weight:800;letter-spacing:-.02em;text-decoration:none;border-bottom:5px solid var(--red);line-height:1.15;overflow-wrap:anywhere;margin:6px 0 26px}
+.mail{display:inline-block;font-size:clamp(24px,4.2vw,46px);font-weight:800;letter-spacing:-.02em;text-decoration:none;border-bottom:5px solid var(--red);line-height:1.15;overflow-wrap:anywhere;margin:4px 0 26px}
 .mail:hover{color:var(--red)}
 .links{display:flex;flex-wrap:wrap;gap:10px}
 .end::before{background:var(--red);border-color:var(--red)}
@@ -115,28 +140,34 @@ footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-s
 
 @media(max-width:1000px){
   .map{height:auto;min-height:0;display:flex;flex-direction:column}
-  .sign{position:relative;left:auto;top:auto;transform:none;width:auto;margin:20px max(4vw,16px) 0;box-shadow:6px 6px 0 var(--red)}
-  .map canvas{position:relative;inset:auto;height:360px;margin-top:18px}
+  .sign{position:relative;left:auto;top:auto;transform:none;width:auto;margin:24px var(--edge) 0;box-shadow:none}
+  .map canvas{position:relative;inset:auto;height:380px;margin-top:20px}
   .proj{grid-template-columns:minmax(0,1fr)}
+  .fact{max-width:none}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .core{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;padding:0}
+  .core::before{display:none}
+  .core li,.core li:first-child,.core li:last-child{text-align:left;padding:0 0 0 32px;white-space:normal}
+  .core li::before,.core li:first-child::before,.core li:last-child::before{top:3px;left:0;right:auto;margin:0}
 }
+@media(max-width:720px){.top nav{display:none}}
 @media(max-width:600px){
   :root{--gx:12px;--pad:40px}
-  .top nav{display:none}
   .sign{padding:22px 20px}
   .role{font-size:19px}
-  .map canvas{height:300px}
+  .map canvas{height:320px}
   .more,.grid{grid-template-columns:minmax(0,1fr)}
   .proj h3{font-size:26px}
-  .proj.stop::before{top:34px}
+  .proj.stop::before{top:37px}
   .stop::before{width:18px;height:18px;left:calc(var(--gx) - var(--pad) - 9px);border-width:4px}
   .station::before{width:28px;height:28px;left:calc(var(--gx) - var(--pad) - 14px);border-width:5px}
   .route::before{width:8px;margin-left:-4px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
@@ -150,61 +181,47 @@ footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-s
 
 <section class="hero" aria-label="Introduction">
   <div class="map" id="map">
-    <canvas id="cv" aria-label="Street grid with a highlighted shortest route. Click or tap to pick a new destination." role="img"></canvas>
     <div class="sign" id="sign">
-      <div class="status"><b></b>Open to remote work, UTC−4</div>
+      <div class="status"><b></b>Open to remote work · Santa Cruz, Bolivia (UTC−4)</div>
       <h1>Juan Diego Salazar</h1>
       <div class="role">Full-stack and backend developer</div>
-      <p class="lead">I build web and mobile apps end to end, from the database schema and the API to the screen people tap. Systems Engineering student at UPSA in Santa Cruz, Bolivia, now interning at INFOCENTER on a C# and Blazor core system.</p>
+      <p class="lead">I build web and mobile apps end to end, from the database schema and the API to the screen people tap. Systems Engineering student at UPSA, now interning at INFOCENTER on a C# and Blazor core system.</p>
       <div class="ctas">
         <a class="btn solid" href="#work">See my projects</a>
         <a class="btn" href="#contact">Get in touch</a>
       </div>
     </div>
+    <canvas id="cv" role="img" aria-label="City street map with ring roads and a highlighted shortest route. Click or tap a crossing to pick a new destination."></canvas>
   </div>
   <div class="wrap legend">
-    <p><strong>Try the map.</strong> Tap a crossing to set a destination and Dijkstra's algorithm finds the shortest route, the same idea behind the routing engine I built for Autigres.</p>
-    <span id="stat" aria-live="polite"></span>
+    <p><strong>Try the map.</strong> Tap any crossing and Dijkstra's algorithm finds the shortest route, preferring the ring roads the way a driver in Santa Cruz would. It is the same idea behind the routing engine I built for Autigres.</p>
+    <span id="stat" class="mono" aria-live="polite"></span>
     <button class="btn sm" id="again" type="button">Find a new route</button>
   </div>
 </section>
 
-<main class="wrap">
+<main class="wrap" id="main">
 
   <section class="route" id="work">
-    <div class="stop station"><h2>Projects</h2><p>Apps I designed and built from requirements to deployment. Each one links to its code on GitHub.</p></div>
+    <div class="stop station"><h2>Projects</h2><p>Apps I designed and built from requirements to deployment, with links to the code on GitHub.</p></div>
 
     <article class="stop proj">
       <div>
         <h3>U Market</h3>
         <div class="kind">Campus marketplace, built with the Codice Labs team</div>
-        <p>A marketplace only for the UPSA community, in open beta and used on campus every day: listings, stores, cart, real-time orders and profiles with privacy settings.</p>
+        <p>A marketplace only for the UPSA community. Students list products, run small stores and take orders in real time.</p>
+        <p class="fact"><b>Open beta</b>in daily use on campus</p>
       </div>
       <div>
         <ul>
-          <li>Critical logic runs in the database: SECURITY DEFINER functions with atomic stock handling and row-level security.</li>
-          <li>Institutional email checked by a database trigger, and delivery confirmed by both buyer and seller.</li>
-          <li>Installable PWA with Web Push notifications.</li>
+          <li>Sign-up is limited to institutional email by a database trigger, so outside accounts are never created.</li>
+          <li>Stock is reserved atomically: when two people order the last item at the same moment, only one order goes through.</li>
+          <li>Orders expire if the seller doesn't answer, the seller's phone is shown only after accepting, and both sides confirm delivery.</li>
+          <li>Installable PWA with Web Push, a chat per order and a moderation filter tuned to local slang.</li>
         </ul>
         <div class="tech"><b>Built with</b> Flutter Web, Supabase (PostgreSQL, Auth, Realtime, Storage, Edge Functions), Netlify</div>
-        <a class="go" href="https://github.com/CLJ-Studio/CLJ-Studio" target="_blank" rel="noopener">View code on GitHub</a>
-      </div>
-    </article>
-
-    <article class="stop proj">
-      <div>
-        <h3>Billarmania</h3>
-        <div class="kind">Real-time billiard table booking</div>
-        <p>A TypeScript monorepo with three apps: a NestJS API, a React dashboard for cashiers and accounting, and a React Native app for customers, all sharing one types package.</p>
-      </div>
-      <div>
-        <ul>
-          <li>Reservations update live for every client through Socket.io.</li>
-          <li>Heavy work moved to background jobs with BullMQ and Redis.</li>
-          <li>JWT auth, deposit payments, inventory, receipt and QR storage, push notifications.</li>
-        </ul>
-        <div class="tech"><b>Built with</b> NestJS, Prisma, PostgreSQL, Redis, BullMQ, Socket.io, React, Vite, Tailwind, React Native (Expo)</div>
-        <a class="go" href="https://github.com/Jotade2406/Billarmania" target="_blank" rel="noopener">View code on GitHub</a>
+        <!-- U-MARKET-LINK: swap this line for the public showcase repo link when it exists -->
+        <p class="private" id="umarket-code">The code lives in a private Codice Labs repository.</p>
       </div>
     </article>
 
@@ -212,83 +229,106 @@ footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-s
       <div>
         <h3>Autigres</h3>
         <div class="kind">Ride-sharing app for Santa Cruz</div>
-        <p>A mobile ride-sharing app backed by an ASP.NET Core 8 API with Clean Architecture (API, Core, Infrastructure), deployed on Fly.io.</p>
+        <p>A React Native app on an ASP.NET Core 8 API with Clean Architecture, deployed to Fly.io by GitHub Actions on every push.</p>
+        <p class="fact"><b>27,231 nodes</b>in the city graph, routed in under a millisecond</p>
       </div>
       <div>
         <ul>
-          <li>Custom routing engine: Dijkstra over an in-memory OpenStreetMap graph of 27k nodes and 29k edges.</li>
-          <li>Routes come back in under a millisecond, with no Google Maps dependency.</li>
-          <li>JWT authentication and pricing for shared rides.</li>
+          <li>Own routing engine: Dijkstra over an in-memory OpenStreetMap graph with 29,118 street segments.</li>
+          <li>If a route can't be computed, it falls back to OSRM, then Google Maps, then straight-line distance.</li>
+          <li>Shared rides: nearby riders get a 60-second invite and pay 30% less than a solo trip.</li>
+          <li>JWT authentication and a MySQL database through EF Core.</li>
         </ul>
-        <div class="tech"><b>Built with</b> ASP.NET Core 8, EF Core, MySQL, React Native (Expo), Fly.io</div>
+        <div class="tech"><b>Built with</b> ASP.NET Core 8, EF Core, MySQL, React Native (Expo), Zustand, Fly.io, GitHub Actions</div>
         <a class="go" href="https://github.com/Jotade2406/Autigres" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+    </article>
+
+    <article class="stop proj">
+      <div>
+        <h3>Billarmania</h3>
+        <div class="kind">Billiard hall booking and point of sale, in development</div>
+        <p>A pnpm monorepo with three apps: a NestJS API, a React dashboard for cashiers and the owner, and a React Native app for customers.</p>
+        <p class="fact"><b>3 apps</b>sharing one TypeScript types package</p>
+      </div>
+      <div>
+        <ul>
+          <li>Table status and every reservation change reach all clients live over Socket.io.</li>
+          <li>Prisma schema with 15 models and four roles, from customer and cashier to owner and admin.</li>
+          <li>Checkout subtracts the reservation deposit, issues the invoice, frees the table and records stock movements.</li>
+        </ul>
+        <div class="tech"><b>Built with</b> NestJS, Prisma, PostgreSQL (Supabase), Socket.io, React, Vite, Tailwind, React Native (Expo)</div>
+        <a class="go" href="https://github.com/Jotade2406/Billarmania" target="_blank" rel="noopener">View code on GitHub</a>
       </div>
     </article>
 
     <div class="more">
       <article>
-        <h3>SRE Analytics Dashboard</h3>
-        <p>Ingests server latency logs and computes Poisson rates, confidence intervals and Welch's t-test, with a load generator and a live dashboard.</p>
-        <div class="tech">Node.js, Express, MySQL, React 19, TypeScript, Recharts</div>
-        <a class="go" href="https://github.com/Jotade2406/SreAnalytics" target="_blank" rel="noopener">View code</a>
-      </article>
-      <article>
         <h3>FestCine</h3>
-        <p>Film festival management on a 32-table normalized MySQL schema, reached only through views and stored procedures, with a Flask client.</p>
+        <p>Film festival management on a 32-table MySQL schema in third normal form. The app's database user can only read 24 views and run 11 stored procedures, never touch a table.</p>
         <div class="tech">MySQL 8, Python, Flask</div>
         <a class="go" href="https://github.com/Jotade2406/FestCine" target="_blank" rel="noopener">View code</a>
       </article>
       <article>
+        <h3>SRE Analytics Dashboard</h3>
+        <p>Ingests server latency logs and models them with Poisson rates, confidence intervals and Welch's t-test for A/B comparisons, fed by its own load generator.</p>
+        <div class="tech">Node.js, Express, MySQL, React 19, TypeScript, Recharts</div>
+        <a class="go" href="https://github.com/Jotade2406/SreAnalytics" target="_blank" rel="noopener">View code</a>
+      </article>
+      <article>
         <h3>ViorelsMotors</h3>
-        <p>An animated site for an auto repair shop with an Express backend and Google Gemini integration.</p>
-        <div class="tech">React, Next.js, Express, Gemini API, Tailwind</div>
+        <p>Website for an auto repair shop, with an animated catalogue and a quote simulator that matches the customer's description to services by weighted keywords.</p>
+        <div class="tech">Next.js 14, React 18, Framer Motion</div>
         <a class="go" href="https://github.com/Jotade2406/ViorelsMotorsV2" target="_blank" rel="noopener">View code</a>
       </article>
       <article>
-        <h3>Algorithms and data structures</h3>
-        <p>C++ studies: performance of advanced data structures across languages, graph algorithms and a finite automaton engine.</p>
-        <div class="tech">C++</div>
+        <h3>Two C++ games</h3>
+        <p>Raylib games for Advanced Data Structures: a treasure hunt across five worlds built on a graph with BFS, DFS and Dijkstra, and a word game on a hash table, a linked list and a binary search tree.</p>
+        <div class="tech">C++, Raylib</div>
         <a class="go" href="https://github.com/Jotade2406/EstructuraDatosAvanzadaFinal" target="_blank" rel="noopener">View code</a>
       </article>
     </div>
-    <p style="margin-top:22px"><a class="go" href="https://github.com/Jotade2406?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub</a></p>
+    <p class="allrepos"><a class="go" href="https://github.com/Jotade2406?tab=repositories" target="_blank" rel="noopener">See all repositories on GitHub</a></p>
   </section>
 
   <section class="route" id="experience">
     <div class="stop station"><h2>Experience</h2><p>Internships in company IT teams, plus freelance work for local businesses.</p></div>
     <article class="stop job">
-      <div class="when">Sep 2026 to now</div>
+      <div class="when mono">Sep 2026 – now</div>
       <h3>Intern, INFOCENTER</h3>
-      <ul><li>Update and maintain the company's core system.</li><li>Work with C#, Blazor, Visual Studio Power Tools, Azure DevOps and GitHub.</li></ul>
+      <ul><li>Update and maintain the company's core system.</li><li>Work in the company's stack: C#, Blazor, Visual Studio Power Tools, Azure DevOps and GitHub.</li></ul>
     </article>
     <article class="stop job">
-      <div class="when">Jun 2026 to Aug 2026</div>
+      <div class="when mono">Jun 2026 – Aug 2026</div>
       <h3>IT Systems Intern, National Statistics Institute (INE)</h3>
       <ul><li>Technical support for the regional office: diagnostics, maintenance and help for staff.</li><li>Reviewed the hardware fleet and wrote replacement recommendations and institutional technical reports.</li><li>Assisted with network and server administration.</li></ul>
     </article>
     <article class="stop job">
-      <div class="when">2023 to now</div>
+      <div class="when mono">2023 – now</div>
       <h3>Freelance software developer</h3>
-      <ul><li>Full-stack web and mobile apps for local businesses: real-time booking, point of sale and marketing sites.</li><li>Own the whole cycle: requirements, database design, API, UI and deployment.</li></ul>
+      <ul><li>Web and mobile apps for local businesses: real-time booking, point of sale and marketing sites.</li><li>Own the whole cycle: requirements, database design, API, UI and deployment.</li></ul>
     </article>
     <article class="stop job">
-      <div class="when">2023 to now</div>
+      <div class="when mono">2023 – now</div>
       <h3>B.Sc. Systems Engineering, UPSA</h3>
       <ul><li>Universidad Privada de Santa Cruz de la Sierra, Bolivia.</li></ul>
     </article>
   </section>
 
   <section class="route" id="stack">
-    <div class="stop station"><h2>Stack</h2><p>Two backend ecosystems, Node.js and .NET, plus the frontend and data tools I use every day.</p></div>
+    <div class="stop station"><h2>Stack</h2><p>Two backend ecosystems, Node.js and .NET. The top line is what I use every week; the rest I have shipped with.</p></div>
+    <ol class="core" aria-label="Day-to-day stack">
+      <li>TypeScript</li><li>C#</li><li>NestJS</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>React</li><li>React Native</li>
+    </ol>
     <div class="grid">
-      <div><h3>Backend</h3><p>NestJS, Node.js, Express, ASP.NET Core, Flask, REST APIs, WebSockets, BullMQ</p></div>
-      <div><h3>Databases</h3><p>PostgreSQL, MySQL, Prisma, EF Core, Redis, stored procedures, DataGrip</p></div>
-      <div><h3>Frontend and mobile</h3><p>React, Next.js, Blazor, React Native (Expo), Flutter, Vite, Tailwind CSS, Radix UI, Framer Motion, React Query, Zustand</p></div>
-      <div><h3>Languages</h3><p>TypeScript, JavaScript, C#, Java, Python, C++, Dart, SQL, HTML, CSS</p></div>
-      <div><h3>DevOps and cloud</h3><p>Git, GitHub, Azure DevOps, Docker, Supabase, Netlify, Upstash, Fly.io, Vercel, Google Gemini API</p></div>
-      <div><h3>AI and editors</h3><p>Claude, Cursor, Antigravity, VS Code, Visual Studio</p></div>
-      <div><h3>Systems and networking</h3><p>Windows Server, Active Directory, Cisco Packet Tracer (OSPF, ACLs, VPNs), Tailscale</p></div>
-      <div><h3>Spoken languages</h3><p>Spanish (native), English (C1, advanced)</p></div>
+      <div><h3>Backend</h3><p>Node.js, Express, Flask, REST APIs, WebSockets, JWT</p></div>
+      <div><h3>Data</h3><p>MySQL, Prisma, EF Core, Redis, stored procedures, DataGrip</p></div>
+      <div><h3>Frontend and mobile</h3><p>Next.js, Blazor, Flutter, Expo, Vite, Tailwind CSS, Radix UI, Framer Motion, React Query, Zustand</p></div>
+      <div><h3>Languages</h3><p>JavaScript, Java, Python, C++, Dart, SQL, HTML, CSS</p></div>
+      <div><h3>DevOps and cloud</h3><p>Git, GitHub Actions, Azure DevOps, Docker, Supabase, Netlify, Fly.io, Vercel</p></div>
+      <div><h3>AI and editors</h3><p>Claude, Cursor, Antigravity, Gemini API, VS Code, Visual Studio</p></div>
+      <div><h3>Systems and networks</h3><p>Windows Server, Active Directory, Cisco Packet Tracer (OSPF, ACLs, VPNs), Tailscale</p></div>
+      <div><h3>Spoken languages</h3><p>Spanish (native), English (C1)</p></div>
     </div>
   </section>
 
@@ -297,7 +337,8 @@ footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-s
     <div class="stop end">
       <a class="mail" href="mailto:juandiegosalazarm15@gmail.com">juandiegosalazarm15@gmail.com</a>
       <div class="links">
-        <a class="btn solid" href="https://www.linkedin.com/in/juan-diego-salazar-m%C3%A9ndez-226994318/" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn solid" id="copy" type="button">Copy email</button>
+        <a class="btn" href="https://www.linkedin.com/in/juan-diego-salazar-m%C3%A9ndez-226994318/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="https://github.com/Jotade2406" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://wa.me/59167972211" target="_blank" rel="noopener">WhatsApp +591 67972211</a>
         <a class="btn" href="Juan-Diego-Salazar-CV.pdf" target="_blank" rel="noopener">Download CV</a>
@@ -306,32 +347,83 @@ footer{border-top:1px solid var(--rule);padding:22px 0;color:var(--muted);font-s
   </section>
 </main>
 
-<footer><div class="wrap">Juan Diego Salazar Mendez, Santa Cruz de la Sierra, Bolivia. Built with plain HTML, CSS and JavaScript.</div></footer>
+<footer><div class="wrap">Juan Diego Salazar Mendez · Santa Cruz de la Sierra, Bolivia · Built by hand with HTML, CSS and JavaScript.</div></footer>
 
 <script>
 {
 const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),sign=document.getElementById('sign'),stat=document.getElementById('stat');
 const still=matchMedia('(prefers-reduced-motion: reduce)');
-let N=[],E=[],adj=[],W=0,H=0,seed=7,start=0,goal=0,order=[],path=[],t0=0,raf=0,ms=0;
+let N=[],E=[],adj=[],rank=[],W=0,H=0,S=40,C={x:0,y:0},seed=7,start=0,goal=0,order=[],path=[],t0=0,raf=0,ms=0,hov=-1,busy=false;
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
-function build(){
+const signEdge=()=>{ // x inside the canvas where the free area starts (the sign floats over the map on wide screens)
+  const c=cv.getBoundingClientRect(),s=sign.getBoundingClientRect();
+  return s.top<c.bottom&&s.bottom>c.top?s.right-c.left+28:24};
+function size(){
   const r=cv.getBoundingClientRect(),d=devicePixelRatio||1;
-  W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);
-  const R=rng(seed),s=Math.max(36,Math.min(58,W/20)),cols=Math.ceil(W/s)+1,rows=Math.ceil(H/s)+1;
-  N=[];E=[];adj=[];
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)N.push({x:(x-.3+R()*.6)*s,y:(y-.3+R()*.6)*s});
-  N.forEach(()=>adj.push([]));
-  const link=(a,b)=>{const w=Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y);E.push([a,b]);adj[a].push([b,w]);adj[b].push([a,w])};
-  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x;
-    if(x<cols-1&&R()<.86)link(i,i+1);
-    if(y<rows-1&&R()<.86)link(i,i+cols);
-    if(x<cols-1&&y<rows-1&&R()<.18)R()<.5?link(i,i+cols+1):link(i+1,i+cols)}
+  W=r.width;H=r.height;cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);
 }
-function free(){ // crossings not hidden by the station sign
-  const c=cv.getBoundingClientRect(),s=sign.getBoundingClientRect(),over=s.top<c.bottom&&s.bottom>c.top;
-  const lim=over?s.right-c.left+28:24;
+function build(){
+  size();
+  const R=rng(seed),s=Math.max(34,Math.min(56,W/22));S=s;
+  const lim=signEdge(),cx=lim>60?lim+(W-lim)*.52:W*.5,cy=H*.5;C={x:cx,y:cy};
+  N=[];E=[];adj=[];
+  const has=new Set();
+  const add=(x,y,art)=>{N.push({x,y,art});adj.push([]);return N.length-1};
+  const link=(a,b,art)=>{if(a===b)return;const k=a<b?a+'_'+b:b+'_'+a;if(has.has(k))return;has.add(k);
+    const w=Math.hypot(N[a].x-N[b].x,N[a].y-N[b].y)*(art?.55:1);E.push([a,b,art]);adj[a].push([b,w]);adj[b].push([a,w])};
+  const inb=(x,y)=>x>-s&&x<W+s&&y>-s&&y<H+s;
+  const wob=(r,t,k)=>r*(1+.035*Math.sin(3*t+k*1.7));
+  const P=(r,t)=>({x:cx+Math.cos(t)*r,y:cy+Math.sin(t)*r});
+  // ring roads and avenues, like Santa Cruz's anillos
+  const reach=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy)),rings=[];
+  for(let k=0;;k++){const r=s*1.9+k*s*2.7;if(r>reach-s*.5)break;rings.push(r)}
+  const A=8,ang=[...Array(A)].map((_,j)=>j*Math.PI*2/A+.31);
+  const center=add(cx,cy,1),ringAt=[];
+  rings.forEach((r,k)=>{
+    ringAt[k]=[];let prev=-1;
+    for(let j=0;j<A;j++){
+      const a0=ang[j],a1=j<A-1?ang[j+1]:ang[0]+Math.PI*2,m=Math.max(1,Math.round((a1-a0)*r/(s*1.15)));
+      for(let i=0;i<m;i++){const t=a0+(a1-a0)*i/m,p=P(wob(r,t,k),t),id=inb(p.x,p.y)?add(p.x,p.y,1):-1;
+        if(i===0)ringAt[k][j]=id;
+        if(id>=0&&prev>=0)link(prev,id,1);
+        prev=id}
+    }
+    if(prev>=0&&ringAt[k][0]>=0)link(prev,ringAt[k][0],1);
+  });
+  for(let j=0;j<A;j++){
+    const t=ang[j],keys=rings.map((r,k)=>[wob(r,t,k),ringAt[k][j]]);
+    let far=(rings.length?wob(rings[rings.length-1],t,rings.length-1):0)+s;
+    for(let p=P(far,t);inb(p.x,p.y);p=P(far,t)){keys.push([far,-2]);far+=s}
+    let prev=center,pr=0;
+    for(const[kr,kid]of keys){
+      const m=Math.max(1,Math.round((kr-pr)/s));
+      for(let i=1;i<=m;i++){
+        let id;if(i===m&&kid!==-2)id=kid;else{const p=P(pr+(kr-pr)*i/m,t);id=inb(p.x,p.y)?add(p.x,p.y,1):-1}
+        if(id>=0&&prev>=0)link(prev,id,1);
+        prev=id}
+      pr=kr}
+  }
+  const artIds=N.map((n,i)=>i);
+  // local blocks: a jittered grid, cleared where the arterials run
+  const near=(x,y)=>{const dx=x-cx,dy=y-cy,dd=Math.hypot(dx,dy),t=Math.atan2(dy,dx);
+    if(dd<s*.7)return true;
+    for(let k=0;k<rings.length;k++)if(Math.abs(dd-wob(rings[k],t,k))<s*.55)return true;
+    for(const a of ang){const ux=Math.cos(a),uy=Math.sin(a);if(dx*ux+dy*uy>0&&Math.abs(dx*uy-dy*ux)<s*.55)return true}
+    return false};
+  const cols=Math.ceil(W/s)+2,rows=Math.ceil(H/s)+2,g=new Int32Array(cols*rows).fill(-1),loose=new Set();
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const px=(x-.5-.3+R()*.6)*s,py=(y-.5-.3+R()*.6)*s;if(!near(px,py))g[y*cols+x]=add(px,py,0)}
+  const tl=(i,j)=>{const a=g[i],b=g[j];if(a>=0&&b>=0)link(a,b,0);else if(a>=0)loose.add(a);else if(b>=0)loose.add(b)};
+  for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const i=y*cols+x;
+    if(x<cols-1&&R()<.86)tl(i,i+1);
+    if(y<rows-1&&R()<.86)tl(i,i+cols);
+    if(x<cols-1&&y<rows-1&&R()<.18)R()<.5?tl(i,i+cols+1):tl(i+1,i+cols)}
+  // side streets meet the arterials
+  const nearest=(i,ids,max)=>{let b=-1,bd=max*max;for(const j of ids){const d=(N[i].x-N[j].x)**2+(N[i].y-N[j].y)**2;if(d<bd){bd=d;b=j}}return b};
+  for(const i of loose){const j=nearest(i,artIds,s*1.3);if(j>=0)link(i,j,0)}
+}
+function free(){
+  const lim=signEdge();
   return N.map((n,i)=>i).filter(i=>N[i].x>lim&&N[i].x<W-24&&N[i].y>24&&N[i].y<H-24);
 }
 function solve(){
@@ -342,6 +434,7 @@ function solve(){
   while(h.length){const[du,u]=pop();if(done[u])continue;done[u]=1;order.push(u);if(u===goal)break;
     for(const[v,w]of adj[u])if(du+w<dist[v]){dist[v]=du+w;prev[v]=u;push([dist[v],v])}}
   ms=performance.now()-T;path=[];
+  rank=new Int32Array(N.length).fill(1e9);order.forEach((u,k)=>rank[u]=k);
   if(dist[goal]<Infinity)for(let v=goal;v!==-1;v=prev[v])path.unshift(v);
   return path.length>1;
 }
@@ -350,51 +443,65 @@ function pick(to){
   const R=Math.random;
   for(let k=0;k<20;k++){
     if(to==null){const xs=F.map(i=>N[i].x),lo=Math.min(...xs),hi=Math.max(...xs),span=hi-lo;
-      const A=F.filter(i=>N[i].x<lo+span*.3),B=F.filter(i=>N[i].x>hi-span*.3);
-      start=A[R()*A.length|0];goal=B[R()*B.length|0];if(R()<.5)[start,goal]=[goal,start]}
+      const a=F.filter(i=>N[i].x<lo+span*.3),b=F.filter(i=>N[i].x>hi-span*.3);
+      start=a[R()*a.length|0];goal=b[R()*b.length|0];if(R()<.5)[start,goal]=[goal,start]}
     else goal=to;
     if(start!==goal&&solve())break;
   }
   run();
 }
-function draw(p){ // p from 0 to 1: exploring, then drawing the route
-  const street=col('--street'),blue=col('--blue'),red=col('--red'),ink=col('--ink'),bg=col('--bg');
+function draw(p){ // p from 0 to 1: the search floods out, then the route is drawn
+  const street=col('--street'),artery=col('--artery'),blue=col('--blue'),red=col('--red'),ink=col('--ink'),bg=col('--bg'),panel=col('--panel');
   ctx.clearRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
-  ctx.strokeStyle=street;ctx.lineWidth=3;ctx.beginPath();
-  for(const[a,b]of E){ctx.moveTo(N[a].x,N[a].y);ctx.lineTo(N[b].x,N[b].y)}ctx.stroke();
-  const seen=Math.floor(order.length*Math.min(1,p/.6));
-  ctx.fillStyle=blue;ctx.globalAlpha=.55;
-  for(let k=0;k<seen;k++){const n=N[order[k]];ctx.beginPath();ctx.arc(n.x,n.y,3.2,0,7);ctx.fill()}
-  ctx.globalAlpha=1;
+  const edges=(type,width,color,test)=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+    for(const[a,b,t]of E)if(t===type&&(!test||test(a,b))){ctx.moveTo(N[a].x,N[a].y);ctx.lineTo(N[b].x,N[b].y)}ctx.stroke()};
+  edges(0,2.5,street);edges(1,6,artery);
+  const r=S*.45;ctx.fillStyle=panel;ctx.strokeStyle=artery;ctx.lineWidth=2;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(C.x-r,C.y-r,r*2,r*2,4);else ctx.rect(C.x-r,C.y-r,r*2,r*2);ctx.fill();ctx.stroke();
+  const seen=Math.floor(order.length*Math.min(1,p/.6)),lit=(a,b)=>rank[a]<seen&&rank[b]<seen;
+  ctx.globalAlpha=.34;edges(0,3,blue,lit);edges(1,6,blue,lit);ctx.globalAlpha=1;
+  if(p<.6){ctx.fillStyle=blue;for(let k=Math.max(0,seen-18);k<seen;k++){const n=N[order[k]];ctx.beginPath();ctx.arc(n.x,n.y,3.5,0,7);ctx.fill()}}
   const q=Math.max(0,(p-.6)/.4);
   if(q>0&&path.length>1){
     const L=[0];for(let i=1;i<path.length;i++)L.push(L[i-1]+Math.hypot(N[path[i]].x-N[path[i-1]].x,N[path[i]].y-N[path[i-1]].y));
-    const lim=L[L.length-1]*q;ctx.strokeStyle=red;ctx.lineWidth=8;ctx.beginPath();ctx.moveTo(N[path[0]].x,N[path[0]].y);
+    const lim=L[L.length-1]*q;ctx.beginPath();ctx.moveTo(N[path[0]].x,N[path[0]].y);
     for(let i=1;i<path.length;i++){const a=N[path[i-1]],b=N[path[i]];
       if(L[i]<=lim)ctx.lineTo(b.x,b.y);else{const f=(lim-L[i-1])/(L[i]-L[i-1]);ctx.lineTo(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f);break}}
-    ctx.stroke();
+    ctx.strokeStyle=bg;ctx.lineWidth=13;ctx.stroke();ctx.strokeStyle=red;ctx.lineWidth=7;ctx.stroke();
   }
-  const dot=(n,fill)=>{ctx.beginPath();ctx.arc(n.x,n.y,10,0,7);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=5;ctx.strokeStyle=ink;ctx.stroke()};
-  dot(N[start],bg);dot(N[goal],q>=1?red:bg);
+  if(hov>=0&&hov!==goal&&hov!==start){const n=N[hov];ctx.beginPath();ctx.arc(n.x,n.y,11,0,7);ctx.strokeStyle=ink;ctx.globalAlpha=.55;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1}
+  const dot=(n,fill)=>{ctx.beginPath();ctx.arc(n.x,n.y,9,0,7);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=4.5;ctx.strokeStyle=ink;ctx.stroke()};
+  if(N[start])dot(N[start],bg);if(N[goal])dot(N[goal],q>=1?red:bg);
 }
 function run(){
   cancelAnimationFrame(raf);
-  const text=`Checked ${order.length} of ${N.length} crossings in ${ms<.1?'under 0.1':ms.toFixed(1)} ms.`;
+  const text=`${order.length} of ${N.length} crossings checked in ${ms<.1?'under 0.1':ms.toFixed(1)} ms`;
   if(still.matches){draw(1);stat.textContent=text;return}
-  t0=performance.now();stat.textContent='Searching…';
-  const step=now=>{const p=Math.min(1,(now-t0)/1400);draw(p);if(p<1)raf=requestAnimationFrame(step);else stat.textContent=text};
+  t0=performance.now();busy=true;stat.textContent='Searching…';
+  const step=now=>{const p=Math.min(1,(now-t0)/1500);draw(p);if(p<1)raf=requestAnimationFrame(step);else{busy=false;stat.textContent=text}};
   raf=requestAnimationFrame(step);
 }
 function reset(){build();pick()}
-cv.addEventListener('click',e=>{
-  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  let best=-1,bd=Infinity;for(const i of free()){const d=(N[i].x-x)**2+(N[i].y-y)**2;if(d<bd){bd=d;best=i}}
-  if(best>=0&&best!==goal){start=goal;pick(best)}
-});
+const at=e=>{const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  let best=-1,bd=Infinity;for(const i of free()){const d=(N[i].x-x)**2+(N[i].y-y)**2;if(d<bd){bd=d;best=i}}return[best,bd]};
+cv.addEventListener('click',e=>{const[best]=at(e);if(best>=0&&best!==goal){hov=-1;start=goal;pick(best)}});
+cv.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const[best,bd]=at(e),h=bd<900?best:-1;if(h!==hov){hov=h;if(!busy)draw(1)}});
+cv.addEventListener('pointerleave',()=>{if(hov>=0){hov=-1;if(!busy)draw(1)}});
 document.getElementById('again').addEventListener('click',()=>pick());
-let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(reset,120)});ro.observe(cv);
-const mo=new MutationObserver(()=>draw(1));mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw(1));
+let lw=0,lh=0,rt;
+new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(()=>{const r=cv.getBoundingClientRect();
+  if(Math.abs(r.width-lw)<2&&Math.abs(r.height-lh)<80){size();if(!busy)draw(1);return} // small height change: keep the route
+  lw=r.width;lh=r.height;reset()},140)}).observe(cv);
+if(document.fonts)document.fonts.ready.then(()=>{lw=cv.getBoundingClientRect().width;lh=cv.getBoundingClientRect().height;reset()});
+const redraw=()=>{if(!busy)draw(1)};
+new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
+// contact
+const copy=document.getElementById('copy');
+copy.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('juandiegosalazarm15@gmail.com');copy.textContent='Email copied'}
+  catch{copy.textContent='Select the address above'}
+  setTimeout(()=>copy.textContent='Copy email',2200)});
 }
 </script>
 </body>
